@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Agriculture Crop Yield Prediction</title>
+
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+
+    margin: 0;
+
+    font-family: Arial, sans-serif;
+
+    background: #f0f5f0;
+
+    color: #263b2b;
+
+}
+
+.container {
+
+    max-width: 850px;
+
+    margin: 40px auto;
+
+    background: white;
+
+    padding: 35px;
+
+    border-radius: 15px;
+
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+
+}
+
+h1 {
+
+    text-align: center;
+
+    color: #237a3b;
+
+}
+
+.subtitle {
+
+    text-align: center;
+
+    color: #666;
+
+    margin-bottom: 30px;
+
+}
+
+.form-grid {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 20px;
+
+}
+
+.form-group {
+
+    display: flex;
+
+    flex-direction: column;
+
+}
+
+label {
+
+    margin-bottom: 8px;
+
+    font-weight: bold;
+
+}
+
+input, select {
+
+    padding: 12px;
+
+    border: 1px solid #ccc;
+
+    border-radius: 6px;
+
+    font-size: 15px;
+
+}
+
+button {
+
+    width: 100%;
+
+    padding: 14px;
+
+    margin-top: 25px;
+
+    background: #237a3b;
+
+    color: white;
+
+    border: none;
+
+    border-radius: 7px;
+
+    font-size: 17px;
+
+    cursor: pointer;
+
+}
+
+button:hover {
+
+    background: #175c2b;
+
+}
+
+#result {
+
+    display: none;
+
+    margin-top: 25px;
+
+    padding: 20px;
+
+    background: #e7f6e9;
+
+    border-radius: 8px;
+
+    text-align: center;
+
+}
+
+#error {
+
+    display: none;
+
+    margin-top: 20px;
+
+    color: red;
+
+    text-align: center;
+
+}
+
+footer {
+
+    text-align: center;
+
+    margin-top: 25px;
+
+    color: #777;
+
+    font-size: 13px;
+
+}
+
+@media(max-width: 600px) {
+
+    .form-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .container {
+
+        margin: 15px;
+
+        padding: 20px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<h1>🌱 Agriculture Crop Yield Prediction</h1>
+
+<p class="subtitle">
+
+Machine Learning Based Crop Yield Prediction System
+
+</p>
+
+
+<form id="predictionForm">
+
+
+<div class="form-grid">
+
+
+<div class="form-group">
+
+<label>Crop</label>
+
+<select id="crop" required>
+
+<option value="Rice">Rice</option>
+
+<option value="Wheat">Wheat</option>
+
+<option value="Maize">Maize</option>
+
+<option value="Cotton">Cotton</option>
+
+<option value="Barley">Barley</option>
+
+</select>
+
+</div>
+
+
+<div class="form-group">
+
+<label>Region</label>
+
+<select id="region" required>
+
+<option value="North">North</option>
+
+<option value="South">South</option>
+
+<option value="East">East</option>
+
+<option value="West">West</option>
+
+</select>
+
+</div>
+
+
+<div class="form-group">
+
+<label>Soil Type</label>
+
+<select id="soil_type" required>
+
+<option value="Loam">Loam</option>
+
+<option value="Clay">Clay</option>
+
+<option value="Sandy">Sandy</option>
+
+<option value="Silt">Silt</option>
+
+</select>
+
+</div>
+
+
+<div class="form-group">
+
+<label>Rainfall (mm)</label>
+
+<input
+type="number"
+id="rainfall"
+min="0"
+max="10000"
+step="any"
+placeholder="Enter rainfall"
+required
+>
+
+</div>
+
+
+<div class="form-group">
+
+<label>Temperature (°C)</label>
+
+<input
+type="number"
+id="temperature"
+min="-10"
+max="60"
+step="any"
+placeholder="Enter temperature"
+required
+>
+
+</div>
+
+
+<div class="form-group">
+
+<label>Fertilizer Used</label>
+
+<select id="fertilizer" required>
+
+<option value="1">Yes</option>
+
+<option value="0">No</option>
+
+</select>
+
+</div>
+
+
+<div class="form-group">
+
+<label>Irrigation Used</label>
+
+<select id="irrigation" required>
+
+<option value="1">Yes</option>
+
+<option value="0">No</option>
+
+</select>
+
+</div>
+
+
+<div class="form-group">
+
+<label>Weather Condition</label>
+
+<select id="weather" required>
+
+<option value="Sunny">Sunny</option>
+
+<option value="Rainy">Rainy</option>
+
+<option value="Cloudy">Cloudy</option>
+
+</select>
+
+</div>
+
+
+<div class="form-group">
+
+<label>Days to Harvest</label>
+
+<input
+type="number"
+id="days_to_harvest"
+min="1"
+max="1000"
+placeholder="Enter days"
+required
+>
+
+</div>
+
+
+</div>
+
+
+<button type="submit" id="predictButton">
+
+Predict Crop Yield
+
+</button>
+
+
+</form>
+
+
+<div id="result">
+
+<h2>Prediction Result</h2>
+
+<h3 id="cropResult"></h3>
+
+<h1 id="yieldResult"></h1>
+
+<p id="messageResult"></p>
+
+</div>
+
+
+<div id="error"></div>
+
+
+<footer>
+
+Powered by FastAPI and XGBoost Machine Learning
+
+</footer>
+
+
+</div>
+
+
+<script>
+
+
+document.getElementById("predictionForm")
+
+.addEventListener("submit", async function(event) {
+
+
+event.preventDefault();
+
+
+const button = document.getElementById("predictButton");
+
+const result = document.getElementById("result");
+
+const errorBox = document.getElementById("error");
+
+
+result.style.display = "none";
+
+errorBox.style.display = "none";
+
+
+button.disabled = true;
+
+button.innerText = "Predicting...";
+
+
+const inputData = {
+
+
+crop: document.getElementById("crop").value,
+
+region: document.getElementById("region").value,
+
+soil_type: document.getElementById("soil_type").value,
+
+rainfall: parseFloat(document.getElementById("rainfall").value),
+
+temperature: parseFloat(document.getElementById("temperature").value),
+
+fertilizer: parseInt(document.getElementById("fertilizer").value),
+
+irrigation: parseInt(document.getElementById("irrigation").value),
+
+weather: document.getElementById("weather").value,
+
+days_to_harvest: parseInt(document.getElementById("days_to_harvest").value)
+
+};
+
+
+try {
+
+
+const response = await fetch("/predict", {
+
+
+method: "POST",
+
+headers: {
+
+"Content-Type": "application/json"
+
+},
+
+body: JSON.stringify(inputData)
+
+
+});
+
+
+const data = await response.json();
+
+
+if (!response.ok) {
+
+throw new Error(data.detail || "Prediction failed");
+
+}
+
+
+document.getElementById("cropResult").innerText =
+
+"Crop: " + data.crop;
+
+
+document.getElementById("yieldResult").innerText =
+
+data.predicted_yield + " " + data.unit;
+
+
+document.getElementById("messageResult").innerText =
+
+data.message;
+
+
+result.style.display = "block";
+
+
+}
+
+
+catch(error) {
+
+
+errorBox.innerText = error.message;
+
+errorBox.style.display = "block";
+
+
+}
+
+
+finally {
+
+
+button.disabled = false;
+
+button.innerText = "Predict Crop Yield";
+
+
+}
+
+
+});
+
+
+</script>
+
+
+</body>
+
+</html>
